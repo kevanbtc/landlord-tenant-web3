@@ -1,0 +1,191 @@
+{
+  "caseId": "CASE-{TIMESTAMP}",
+  "type": "black-mold",
+  "state": "YOUR_STATE",
+  "createdAt": "{ISO_TIMESTAMP}",
+  
+  "plaintiff": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "phone": "555-1234",
+    "address": {
+      "street": "123 Main St",
+      "city": "City",
+      "state": "ST",
+      "zip": "12345"
+    }
+  },
+  
+  "defendant": {
+    "name": "Landlord/Company Name",
+    "type": "individual",
+    "address": {
+      "street": "456 Property Ave",
+      "city": "City",
+      "state": "ST",
+      "zip": "12345"
+    },
+    "email": "landlord@example.com",
+    "phone": "555-5678"
+  },
+  
+  "property": {
+    "address": "123 Rental St, City, ST 12345",
+    "type": "apartment",
+    "monthlyRent": 1500,
+    "securityDeposit": 1500,
+    "leaseStart": "2024-01-01",
+    "leaseEnd": "2024-12-31",
+    "moveInDate": "2024-01-01",
+    "moveOutDate": null
+  },
+  
+  "caseDetails": {
+    "summary": "Black mold discovered in bathroom and bedroom causing health issues",
+    "issueStartDate": "2024-06-01",
+    "notifiedLandlordDate": "2024-06-15",
+    "landl ordResponse": "Promised repairs but never completed",
+    "currentStatus": "ongoing"
+  },
+  
+  "evidence": [
+    {
+      "type": "photo",
+      "description": "Black mold in bathroom",
+      "date": "2024-06-10",
+      "file": "evidence/photo001.jpg",
+      "quality": "high",
+      "blockchainHash": null
+    },
+    {
+      "type": "document",
+      "description": "Mold inspection report",
+      "date": "2024-06-20",
+      "file": "evidence/mold_report.pdf",
+      "quality": "high",
+      "blockchainHash": null
+    },
+    {
+      "type": "text",
+      "description": "Text messages with landlord",
+      "date": "2024-06-15",
+      "file": "evidence/texts.pdf",
+      "quality": "medium",
+      "blockchainHash": null
+    }
+  ],
+  
+  "damages": {
+    "medicalExpenses": [
+      {"date": "2024-07-01", "description": "Doctor visit", "amount": 150},
+      {"date": "2024-07-15", "description": "Prescriptions", "amount": 75}
+    ],
+    "propertyDamage": [
+      {"item": "Clothing", "value": 500},
+      {"item": "Furniture", "value": 1200}
+    ],
+    "lostWages": {
+      "days": 5,
+      "dailyRate": 200
+    },
+    "relocationCosts": 2500,
+    "hotelCosts": 800
+  },
+  
+  "violations": [
+    "breach_of_habitability",
+    "negligence",
+    "health_hazard"
+  ],
+  
+  "goals": [
+    "Full security deposit return",
+    "Medical expenses reimbursement",
+    "Property damage compensation",
+    "Rent abatement for uninhabitable period",
+    "Moving costs reimbursement"
+  ],
+  
+  "insuranceInfo": {
+    "hasInsurance": true,
+    "insuranceCompany": "State Farm",
+    "policyNumber": "POL123456",
+    "claimFiled": true,
+    "claimNumber": "CLM789012",
+    "claimStatus": "denied",
+    "denialReason": "Pre-existing condition"
+  },
+  
+  "flags": {
+    "securityDepositViolation": true,
+    "wrongfulEviction": false,
+    "badFaithInsurance": true,
+    "healthHazard": true,
+    "malicious": false,
+    "fraudulent": false,
+    "grossNegligence": true,
+    "repeated": true
+  },
+  
+  "timeline": [
+    {
+      "date": "2024-01-01",
+      "event": "Move-in date",
+      "category": "lease"
+    },
+    {
+      "date": "2024-06-01",
+      "event": "First noticed mold",
+      "category": "problem"
+    },
+    {
+      "date": "2024-06-15",
+      "event": "Notified landlord in writing",
+      "category": "communication"
+    },
+    {
+      "date": "2024-06-20",
+      "event": "Professional mold inspection",
+      "category": "evidence"
+    },
+    {
+      "date": "2024-07-01",
+      "event": "Sought medical treatment",
+      "category": "health"
+    }
+  ],
+  
+  "communications": [
+    {
+      "date": "2024-06-15",
+      "type": "email",
+      "from": "plaintiff",
+      "to": "defendant",
+      "subject": "Urgent: Black Mold Issue",
+      "summary": "Formal notification of mold problem with request for immediate remediation"
+    },
+    {
+      "date": "2024-06-17",
+      "type": "text",
+      "from": "defendant",
+      "to": "plaintiff",
+      "summary": "Acknowledged issue, promised to send someone"
+    }
+  ],
+  
+  "nextSteps": [
+    "Upload all evidence to blockchain",
+    "Send certified demand letter",
+    "File insurance appeal",
+    "Contact code enforcement",
+    "Prepare small claims complaint"
+  ],
+  
+  "aiSwarmAnalysis": {
+    "analyzed": false,
+    "caseStrength": null,
+    "estimatedValue": null,
+    "recommendedStrategy": null,
+    "winProbability": null
+  }
+}

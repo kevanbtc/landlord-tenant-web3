@@ -1,0 +1,58 @@
+{
+  "name": "legal-ai-swarm",
+  "version": "1.0.0",
+  "description": "AI Swarm + Blockchain Web3 system for landlord-tenant law, black mold cases, and insurance disputes - providing free legal backing for everyone",
+  "main": "ai-swarm/swarm-orchestrator.js",
+  "scripts": {
+    "start": "node ai-swarm/swarm-orchestrator.js",
+    "analyze": "node ai-swarm/swarm-orchestrator.js",
+    "deploy-contracts": "cd blockchain && npx hardhat run scripts/deploy.js --network sepolia",
+    "test": "echo 'Run AI Swarm test analysis' && node ai-swarm/swarm-orchestrator.js",
+    "web": "node web-interface/server.js",
+    "setup": "npm install && node scripts/setup.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/legal-ai-swarm.git"
+  },
+  "keywords": [
+    "legal",
+    "ai",
+    "swarm",
+    "blockchain",
+    "web3",
+    "landlord-tenant",
+    "black-mold",
+    "insurance",
+    "legal-aid",
+    "free-legal-help",
+    "tenant-rights",
+    "evidence-blockchain"
+  ],
+  "author": "Legal AI Swarm Contributors",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.9.0",
+    "web3": "^4.3.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.2",
+    "cheerio": "^1.0.0-rc.12",
+    "pdf-lib": "^1.17.1",
+    "jimp": "^0.22.10",
+    "crypto": "^1.0.1",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-waffle": "^2.0.6",
+    "hardhat": "^2.19.2",
+    "chai": "^4.3.10",
+    "ethereum-waffle": "^4.0.10"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

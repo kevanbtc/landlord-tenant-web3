@@ -1,0 +1,137 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# LEGAL AI SWARM - GIT IGNORE FILE
+# NEVER COMMIT SECRETS, CREDENTIALS, OR SENSITIVE DATA
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+.env.production.local
+.env.development.local
+.env.test.local
+
+# Node & Package Management
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+lerna-debug.log*
+
+# Runtime Data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Testing
+.coverage
+.nyc_output/
+coverage/
+htmlcov/
+
+# Docker & Containers
+docker-compose.override.yml
+.dockerignore
+
+# Blockchain & Web3
+blockchain/node_modules/
+blockchain/artifacts/
+blockchain/cache/
+blockchain/.hardhat/
+blockchain/build/
+blockchain/dist/
+*.abi.json
+
+# Private Keys & Wallets (CRITICAL)
+.private_key
+private_key.txt
+mnemonic.txt
+wallet.json
+secrets.json
+
+# Database
+postgres_data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+.pytest_cache/
+.eslintcache
+
+# Build Artifacts
+dist/
+build/
+out/
+
+# OS Files
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+
+# System Files
+.system
+.env.system
+
+# Local Configuration
+config.local.json
+database.local.sql

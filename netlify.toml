@@ -1,0 +1,278 @@
+# Netlify Configuration for TenantShield AI
+# Production deployment configuration with legal compliance and security
+
+[build]
+  # Build configuration for React frontend
+  base = "web-interface/"
+  publish = "web-interface/dist/"
+  command = "npm run build"
+  
+  # Build environment
+  environment = { NODE_ENV = "production", GENERATE_SOURCEMAP = "false" }
+
+# Build settings
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+# Security Headers for Legal Compliance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # HTTPS Security
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    
+    # Content Security Policy (CSP) - Enhanced for AI platform
+    Content-Security-Policy = """
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' 
+                 https://www.google-analytics.com 
+                 https://www.googletagmanager.com
+                 https://js.intercomcdn.com
+                 https://widget.intercom.io
+                 https://js.stripe.com
+                 https://checkout.stripe.com;
+      style-src 'self' 'unsafe-inline' 
+                https://fonts.googleapis.com
+                https://js.intercomcdn.com;
+      font-src 'self' 
+               https://fonts.gstatic.com
+               https://js.intercomcdn.com;
+      img-src 'self' data: 
+              https://www.google-analytics.com
+              https://js.intercomcdn.com
+              https://widget.intercom.io
+              https://q.stripe.com
+              https://uploads.intercomcdn.com;
+      connect-src 'self' 
+                  https://api.tenantshield.ai
+                  https://blockchain.tenantshield.ai
+                  https://www.google-analytics.com
+                  https://api.intercom.io
+                  https://api-iam.intercom.io
+                  https://api.stripe.com
+                  https://hud-user.gov
+                  https://evictionlab.org;
+      frame-src 'self' 
+                https://js.stripe.com
+                https://checkout.stripe.com
+                https://widget.intercom.io;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self' https://checkout.stripe.com;
+      frame-ancestors 'none';
+      upgrade-insecure-requests;
+    """
+    
+    # Privacy and Security Headers
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = """
+      geolocation=(self),
+      microphone=(),
+      camera=(),
+      payment=(self "https://js.stripe.com"),
+      fullscreen=(self),
+      clipboard-write=(self)
+    """
+    
+    # GDPR/CCPA Compliance Headers
+    X-Permitted-Cross-Domain-Policies = "none"
+    Cross-Origin-Embedder-Policy = "require-corp"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+
+# Legal Pages - Enhanced Security
+[[headers]]
+  for = "/privacy-policy.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, s-maxage=3600"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/terms-of-service.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, s-maxage=3600"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/cookie-policy.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, s-maxage=3600"
+    X-Content-Type-Options = "nosniff"
+
+# API Routes - Security for Backend Integration
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://tenantshield.ai"
+    Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization, X-Requested-With"
+    Access-Control-Max-Age = "86400"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+
+# Static Assets Caching
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Redirect Rules for Clean URLs and Legal Compliance
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy.html"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms-of-service.html"
+  status = 301
+
+[[redirects]]
+  from = "/cookies"
+  to = "/cookie-policy.html"
+  status = 301
+
+[[redirects]]
+  from = "/legal"
+  to = "/terms-of-service.html"
+  status = 301
+
+# AI API Integration Redirects (for backend Docker container)
+[[redirects]]
+  from = "/api/v1/*"
+  to = "https://api.tenantshield.ai/api/v1/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blockchain/*"
+  to = "https://blockchain.tenantshield.ai/:splat"
+  status = 200
+  force = true
+
+# Legal Emergency Resources
+[[redirects]]
+  from = "/emergency"
+  to = "/#emergency-resources"
+  status = 302
+
+[[redirects]]
+  from = "/crisis"
+  to = "/#emergency-resources"
+  status = 302
+
+# SEO and Accessibility Redirects
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap.xml"
+  status = 200
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/robots.txt"
+  status = 200
+
+# Catch-all redirect for SPA (Single Page Application)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment Variables Configuration
+# Note: Actual values should be set in Netlify dashboard for security
+
+# Required Production Environment Variables:
+# REACT_APP_API_BASE_URL - Backend API endpoint
+# REACT_APP_BLOCKCHAIN_ENDPOINT - Blockchain service URL
+# REACT_APP_HUD_API_KEY - HUD User API access
+# REACT_APP_CENSUS_API_KEY - Census Bureau API
+# REACT_APP_EVICTION_LAB_API - Eviction Lab data access
+# REACT_APP_STRIPE_PUBLISHABLE_KEY - Payment processing
+# REACT_APP_INTERCOM_APP_ID - Customer support chat
+# REACT_APP_GOOGLE_ANALYTICS_ID - Usage analytics
+# REACT_APP_SENTRY_DSN - Error tracking
+# REACT_APP_ENVIRONMENT - Production flag
+
+# Forms Configuration for Contact and Legal Requests
+[forms]
+  spam_filter = true
+
+# Edge Functions for Advanced Processing (if needed)
+# [[edge_functions]]
+# function = "geolocation"
+# path = "/api/location"
+
+# Build Plugins for Optimization
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+
+  [plugins.inputs]
+    output_path = "lighthouse/"
+    
+[[plugins]]
+  package = "netlify-plugin-a11y"
+
+  [plugins.inputs]
+    checkPaths = ["/", "/privacy-policy.html", "/terms-of-service.html"]
+
+# Custom Build Commands for Complex Deployments
+[build.command]
+# If using Docker for complex backend integration:
+# command = "docker-compose -f docker-compose.prod.yml build && npm run build"
+
+# Development Preview Configuration
+[context.deploy-preview]
+  command = "npm run build:preview"
+  
+  [context.deploy-preview.environment]
+    NODE_ENV = "staging"
+    REACT_APP_ENVIRONMENT = "preview"
+
+[context.branch-deploy]
+  command = "npm run build:dev"
+  
+  [context.branch-deploy.environment]
+    NODE_ENV = "development"
+    REACT_APP_ENVIRONMENT = "development"
+
+# Performance and Optimization
+[[plugins]]
+  package = "netlify-plugin-minify-html"
+
+[[plugins]]
+  package = "netlify-plugin-image-optim"
+
+# Legal Compliance Monitoring
+[[plugins]]
+  package = "netlify-plugin-checklinks"
+  
+  [plugins.inputs]
+    entryPoints = [
+      "/privacy-policy.html",
+      "/terms-of-service.html", 
+      "/cookie-policy.html"
+    ]

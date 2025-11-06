@@ -1,0 +1,191 @@
+version: '3.9'
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# LEGAL AI SWARM - COMPLETE DOCKER INFRASTRUCTURE
+# Includes: PostgreSQL, Elasticsearch, Redis, Neo4j, Hardhat Blockchain
+# ═══════════════════════════════════════════════════════════════════════════════
+
+networks:
+  legal-network:
+    driver: bridge
+  blockchain-network:
+    driver: bridge
+
+services:
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # FASTAPI BACKEND
+  # ═══════════════════════════════════════════════════════════════════════════════
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: legal-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://legal_user:legal_pass@postgres:5432/legal_db
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+      - REDIS_URL=redis://redis:6379
+      - NEO4J_URL=neo4j://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=legal_password
+      - ENVIRONMENT=development
+      - LOG_LEVEL=info
+      - BLOCKCHAIN_RPC_URL=http://hardhat:8545
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./logs:/app/logs
+    networks:
+      - legal-network
+      - blockchain-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # PRIMARY DATABASE - PostgreSQL
+  # ═══════════════════════════════════════════════════════════════════════════════
+  postgres:
+    image: postgres:15-alpine
+    container_name: legal-postgres
+    environment:
+      - POSTGRES_USER=legal_user
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-legal_pass}
+      - POSTGRES_DB=legal_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - legal-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U legal_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # SEARCH ENGINE - Elasticsearch
+  # ═══════════════════════════════════════════════════════════════════════════════
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: legal-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks:
+      - legal-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # CACHE LAYER - Redis
+  # ═══════════════════════════════════════════════════════════════════════════════
+  redis:
+    image: redis:7-alpine
+    container_name: legal-redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - legal-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # GRAPH DATABASE - Neo4j
+  # ═══════════════════════════════════════════════════════════════════════════════
+  neo4j:
+    image: neo4j:5.13-community
+    container_name: legal-neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:-legal_password}
+      - NEO4J_ACCEPT_LICENSE_AGREEMENT=yes
+    volumes:
+      - neo4j_data:/data
+    ports:
+      - "7687:7687"  # Bolt protocol
+      - "7474:7474"  # HTTP
+      - "7473:7473"  # HTTPS
+    networks:
+      - legal-network
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-legal_password}", "RETURN 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # BLOCKCHAIN INFRASTRUCTURE - Hardhat (Local Ethereum)
+  # ═══════════════════════════════════════════════════════════════════════════════
+  hardhat:
+    image: node:18-alpine
+    container_name: legal-hardhat
+    working_dir: /app
+    volumes:
+      - ./blockchain:/app
+      - /app/node_modules
+    ports:
+      - "8545:8545"
+    command: npx hardhat node --hostname 0.0.0.0
+    environment:
+      - NODE_ENV=development
+      - HARDHAT_NETWORK=hardhat
+    networks:
+      - blockchain-network
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # DATABASE MANAGEMENT UI - pgAdmin (Optional)
+  # ═══════════════════════════════════════════════════════════════════════════════
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: legal-pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@legal-ai.local
+      - PGADMIN_DEFAULT_PASSWORD=admin_pass
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - legal-network
+
+volumes:
+  postgres_data:
+    driver: local
+  elasticsearch_data:
+    driver: local
+  redis_data:
+    driver: local
+  neo4j_data:
+    driver: local

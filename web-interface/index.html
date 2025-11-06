@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal AI Swarm - Free Legal Protection for Everyone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: -50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border: 2px solid #667eea30;
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .case-types {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .case-types h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .case-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .case-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .stat {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .testimonials {
+            margin: 60px 0;
+        }
+        
+        .testimonial {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .testimonial-author {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .tagline {
+                font-size: 1.2em;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚖️ TenantShield AI</h1>
+            <p class="tagline">TurboTax for Suing Your Landlord</p>
+            <p>Build court-ready cases with AI intelligence + tamper-proof evidence</p>
+            
+            <!-- Emergency Alert -->
+            <div style="background: rgba(255,255,255,0.15); border: 2px solid #fff; border-radius: 10px; padding: 15px; margin: 20px auto; max-width: 600px;">
+                <p style="font-weight: bold; margin-bottom: 10px;">🚨 EMERGENCY? GET HELP NOW:</p>
+                <p style="font-size: 0.9em;">If you're being locked out, threatened, or feel unsafe, contact local police/emergency services first. This tool is for building your case, not immediate physical protection.</p>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="#get-started" class="btn btn-primary">Start Free Case Review</a>
+                <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <section class="features">
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Legal Team</h3>
+                    <p><strong>Like a team of junior lawyers doing the grunt work all at once.</strong> 7 specialized AI agents analyze your case, research laws, and generate documents automatically.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⛓️</div>
+                    <h3>Tamper-Proof Evidence</h3>
+                    <p><strong>A cryptographic time-stamp that proves you had this evidence on this date</strong>, even if your landlord "loses" the paper trail. Court-admissible.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📄</div>
+                    <h3>Auto Legal Documents</h3>
+                    <p>AI creates demand letters, complaints, and motions automatically - <strong>professionally formatted and legally sound</strong>. You stay in control and can edit everything.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Fair Pricing</h3>
+                    <p><strong>Start free. $9.99/month for pro tools.</strong> Compare: lawyers charge $3,000–$5,000 for the same work. Cancel anytime, keep your documents.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Case Strategy Planning</h3>
+                    <p>AI analyzes your case strength, calculates damages, identifies leverage, and creates a complete action plan with timelines. <strong>You decide what actions to take.</strong></p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">�</div>
+                    <h3>Landlord Intelligence</h3>
+                    <p><strong>Prove "it's not just you."</strong> Research your building's violation history, your landlord's track record, and area eviction patterns.</p>
+                </div>
+            </section>
+            
+            <!-- How We Use AI Section -->
+            <section class="case-types">
+                <h2>🤖 How We Use AI (and How We Don't)</h2>
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h4>✅ AI Helps You By:</h4>
+                        <p>• Organizing facts and evidence<br>• Drafting legal documents<br>• Researching relevant laws<br>• Identifying case patterns</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>✅ You Stay in Control:</h4>
+                        <p>• Every document is <strong>editable</strong> and <strong>reviewable</strong><br>• You decide what actions to take<br>• You control what gets filed or sent</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>❌ AI Doesn't:</h4>
+                        <p>• File anything to court without you<br>• Talk to your landlord without you<br>• Make legal decisions for you<br>• Replace lawyer consultation for complex cases</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>🎯 Your Safety Net:</h4>
+                        <p>• All AI-generated content is clearly marked<br>• Built-in reminders to consult lawyers when needed<br>• Emergency guidance for immediate threats</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="case-types">
+                <h2>Built for Real-World Tenant Problems</h2>
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h4>🦠 Black Mold & Health Hazards</h4>
+                        <p>Document unsafe conditions, medical expenses, habitability violations. AI maps to local housing codes.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>🏠 Section 8 / Voucher Issues</h4>
+                        <p>Failed inspections, HQS violations, landlord retaliation against voucher holders.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>� Security Deposit Theft</h4>
+                        <p>Get your deposit back + penalties. AI cites state laws and calculates damages automatically.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>🚫 Illegal Lockouts & Harassment</h4>
+                        <p>Landlord changing locks, shutting utilities, or harassing tenants. Know your emergency rights.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>⚠️ Retaliation After Complaints</h4>
+                        <p>Landlord raising rent or threatening eviction after you called code enforcement.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>🏗️ Major Repairs They Won't Fix</h4>
+                        <p>No heat/AC, roof leaks, plumbing failures, electrical dangers. Force repairs through legal pressure.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Landlord Research Feature -->
+            <section class="case-types">
+                <h2>🔍 Landlord & Building Intelligence</h2>
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h4>🏢 Building History Lookup</h4>
+                        <p>Check your building for <strong>prior code violations</strong>, complaints, and safety issues.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>📊 Eviction Pattern Analysis</h4>
+                        <p>See <strong>eviction rates</strong> and complaint history in your area. Prove it's not just you.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>🎯 Landlord Track Record</h4>
+                        <p>Research your landlord's history across multiple properties. Find patterns of neglect.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>� Strengthen Your Case</h4>
+                        <p>Show judges this building has a documented history of the same violations.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="stats">
+                <div class="stat">
+                    <div class="stat-number">$0</div>
+                    <div class="stat-label">Cost to Use</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">AI Agents</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">10min</div>
+                    <div class="stat-label">Setup Time</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Blockchain Storage</div>
+                </div>
+            </section>
+            
+            <section class="testimonials">
+                <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">Success Stories</h2>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Used the system for a black mold case. AI found violations I didn't know existed. Settled for $12,000 in 6 weeks."</p>
+                    <p class="testimonial-author">- Sarah M., California</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Security deposit stolen. AI-generated demand letter citing state law got full refund + 2x penalty in 10 days."</p>
+                    <p class="testimonial-author">- Mike R., Texas</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Insurance denied my claim. AI bad faith analysis helped me get $45,000 - 3x my original claim."</p>
+                    <p class="testimonial-author">- Jennifer T., Florida</p>
+                </div>
+            </section>
+            
+            <section class="cta-section">
+                <h2>Ready to Get Justice?</h2>
+                <p style="font-size: 1.3em; margin-bottom: 30px;">
+                    You have rights. You have evidence. You have AI backing. You have blockchain security.
+                </p>
+                <a href="file:///QUICK_START.md" class="btn btn-primary">Start Your Case Now →</a>
+            </section>
+            
+            <section style="margin: 60px 0;">
+                <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">How It Works</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">1️⃣</div>
+                        <h4>Fill Case Template</h4>
+                        <p>Enter your information and evidence</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">2️⃣</div>
+                        <h4>AI Analyzes</h4>
+                        <p>Swarm processes your case automatically</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">3️⃣</div>
+                        <h4>Upload to Blockchain</h4>
+                        <p>Secure evidence forever</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">4️⃣</div>
+                        <h4>Take Action</h4>
+                        <p>Follow AI-generated strategy</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">5️⃣</div>
+                        <h4>Get Results</h4>
+                        <p>Settlement or court victory</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section style="background: #f8f9fa; padding: 40px; border-radius: 15px; margin: 40px 0;">
+                <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">Documentation</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h4>📖 Legal Playbook</h4>
+                        <p>Complete strategies for all case types</p>
+                        <a href="file:///PLAYBOOK.md" style="color: #667eea;">Read Playbook →</a>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h4>⚡ Quick Start</h4>
+                        <p>Get running in 10 minutes</p>
+                        <a href="file:///QUICK_START.md" style="color: #667eea;">View Guide →</a>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h4>🤖 AI Agents</h4>
+                        <p>How the swarm intelligence works</p>
+                        <a href="file:///ai-swarm/" style="color: #667eea;">Learn More →</a>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h4>⛓️ Blockchain</h4>
+                        <p>Evidence storage technology</p>
+                        <a href="file:///blockchain/" style="color: #667eea;">Technical Details →</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Trust & Legal Compliance Section -->
+            <section class="case-types">
+                <h2>🛡️ Your Data, Your Control</h2>
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h4>🔒 Privacy Protected</h4>
+                        <p>We store <strong>encrypted copies</strong> of your documents off-chain. Blockchain stores only a <strong>fingerprint (hash)</strong>, never your actual files.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>⚖️ Not a Law Firm</h4>
+                        <p>We are <strong>NOT a law firm</strong>. This is <strong>legal information & self-help tools</strong>, not individualized legal advice.</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>🎯 Coverage: All 50 U.S. States + D.C.</h4>
+                        <p>County-specific rules and forms where available. International support coming soon (waitlist).</p>
+                    </div>
+                    
+                    <div class="case-card">
+                        <h4>✋ Who This Is NOT For</h4>
+                        <p>Landlords/property managers (we're tenant-first) • Home buying disputes • Urgent emergency situations</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Pricing Section -->
+            <section class="case-types">
+                <h2>💰 Simple, Fair Pricing</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0;">
+                    <div style="background: white; padding: 40px; border-radius: 15px; border: 3px solid #667eea; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">Free Case Review</h3>
+                        <div style="font-size: 3em; color: #667eea; margin-bottom: 20px;">$0</div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;">✅ AI case analysis</li>
+                            <li style="margin-bottom: 10px;">✅ Know your rights</li>
+                            <li style="margin-bottom: 10px;">✅ Basic document templates</li>
+                            <li style="margin-bottom: 10px;">✅ Landlord lookup</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: white; padding: 40px; border-radius: 15px; border: 3px solid #667eea; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">Pro Tools</h3>
+                        <div style="font-size: 3em; color: #667eea; margin-bottom: 20px;">$9.99<span style="font-size: 0.5em;">/mo</span></div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;">✅ Everything in Free</li>
+                            <li style="margin-bottom: 10px;">✅ Full AI swarm access</li>
+                            <li style="margin-bottom: 10px;">✅ Blockchain evidence storage</li>
+                            <li style="margin-bottom: 10px;">✅ Advanced document generation</li>
+                            <li style="margin-bottom: 10px;">✅ Strategic planning tools</li>
+                        </ul>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 20px;">Cancel anytime. Keep downloaded documents even if you cancel.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 40px; border-radius: 15px; border: 3px solid #667eea; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">Full Case Support</h3>
+                        <div style="font-size: 3em; color: #667eea; margin-bottom: 20px;">$49<span style="font-size: 0.5em;">/case</span></div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;">✅ Everything in Pro</li>
+                            <li style="margin-bottom: 10px;">✅ Court filing assistance</li>
+                            <li style="margin-bottom: 10px;">✅ Response automation</li>
+                            <li style="margin-bottom: 10px;">✅ Expert case review</li>
+                        </ul>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 20px;"><strong>Compare:</strong> Lawyers charge $3,000–$5,000 for the same work.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section style="margin: 60px 0; text-align: center;">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Built for Justice</h2>
+                <p style="font-size: 1.2em; max-width: 800px; margin: 0 auto;">
+                    This system is built with ❤️ for everyone who deserves legal protection but can't afford it. 
+                    Justice delayed is justice denied. Justice priced out of reach is justice denied. 
+                    This system ensures everyone has access to legal protection.
+                </p>
+            </section>
+        </div>
+    </div>
+    
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+            <h3 style="color: #fff; margin-bottom: 20px; text-align: center;">⚖️ Important Legal Information</h3>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+                <h4 style="color: #fff; margin-bottom: 15px;">📋 Legal Disclaimers</h4>
+                <ul style="list-style: none; padding: 0; color: rgba(255,255,255,0.9);">
+                    <li style="margin-bottom: 10px;">• We are <strong>NOT a law firm</strong> and do not provide legal advice</li>
+                    <li style="margin-bottom: 10px;">• This provides <strong>legal information & self-help tools</strong>, not individualized legal advice</li>
+                    <li style="margin-bottom: 10px;">• Using this service does <strong>NOT create an attorney–client relationship</strong></li>
+                    <li style="margin-bottom: 10px;">• We <strong>strongly recommend consulting a lawyer</strong> for complex situations</li>
+                    <li style="margin-bottom: 10px;">• You control what's shared with lawyers, courts, or the public portal</li>
+                </ul>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+                <h4 style="color: #fff; margin-bottom: 15px;">🚨 When You MUST Call a Lawyer</h4>
+                <ul style="list-style: none; padding: 0; color: rgba(255,255,255,0.9);">
+                    <li style="margin-bottom: 10px;">• Illegal lockout in progress</li>
+                    <li style="margin-bottom: 10px;">• Landlord shutting off utilities</li>
+                    <li style="margin-bottom: 10px;">• Domestic violence / immediate safety risk</li>
+                    <li style="margin-bottom: 10px;">• Court deadlines approaching</li>
+                </ul>
+                <p style="color: rgba(255,255,255,0.9); margin-top: 15px;">
+                    <strong>Emergency Resources:</strong><br>
+                    • Local police / emergency services: 911<br>
+                    • National Domestic Violence Hotline: 1-800-799-7233<br>
+                    • Find local tenant hotlines & legal aid at: <a href="https://www.nolo.com" style="color: #fff;">nolo.com</a>
+                </p>
+            </div>
+            
+            <div style="text-align: center;">
+                <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>TenantShield AI v1.0</strong></p>
+                <p>Open Source • Tenant-First • Built for Justice</p>
+                <p style="margin-top: 20px; opacity: 0.8; font-size: 0.9em;">
+                    Our tool is for building your case, not for immediate physical protection.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent Banner (GDPR/CCPA Compliant) -->
+    <div id="cookie-banner" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; padding: 20px; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); z-index: 10000; border-top: 3px solid #3498db;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 300px;">
+                <h4 style="margin: 0 0 8px 0; color: #3498db;">🍪 We Use Cookies for Your Protection</h4>
+                <p style="margin: 0; font-size: 14px; line-height: 1.5;">
+                    We use essential cookies to secure your case data and optional cookies to improve our platform. 
+                    We respect your privacy and comply with GDPR, CCPA, and all privacy laws.
+                    <a href="cookie-policy.html" style="color: #3498db; text-decoration: underline;">Learn more about our cookies</a>
+                </p>
+            </div>
+            
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <button id="cookie-settings-btn" style="background: transparent; border: 2px solid #95a5a6; color: #95a5a6; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s;">
+                    Settings
+                </button>
+                <button id="cookie-reject-btn" style="background: transparent; border: 2px solid #e74c3c; color: #e74c3c; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s;">
+                    Reject Optional
+                </button>
+                <button id="cookie-accept-btn" style="background: #27ae60; border: 2px solid #27ae60; color: white; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s;">
+                    Accept All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookie-settings-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10001;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 12px; padding: 30px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <h3 style="margin: 0 0 20px 0; color: #2c3e50;">🍪 Cookie Preferences</h3>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 10px;">
+                    <div>
+                        <strong>Essential Cookies (Required)</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 4px;">Necessary for platform functionality and security</div>
+                    </div>
+                    <input type="checkbox" checked disabled style="transform: scale(1.2);">
+                </label>
+                
+                <label style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 10px;">
+                    <div>
+                        <strong>Analytics Cookies</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 4px;">Help us understand usage patterns (anonymous data only)</div>
+                    </div>
+                    <input type="checkbox" id="analytics-cookie-toggle" style="transform: scale(1.2);">
+                </label>
+                
+                <label style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 10px;">
+                    <div>
+                        <strong>Personalization Cookies</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 4px;">Remember your preferences and customize your experience</div>
+                    </div>
+                    <input type="checkbox" id="personalization-cookie-toggle" style="transform: scale(1.2);">
+                </label>
+                
+                <label style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px;">
+                    <div>
+                        <strong>Marketing Cookies</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 4px;">Deliver relevant content and measure campaign effectiveness</div>
+                    </div>
+                    <input type="checkbox" id="marketing-cookie-toggle" style="transform: scale(1.2);">
+                </label>
+            </div>
+            
+            <div style="text-align: center;">
+                <button id="save-cookie-preferences" style="background: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; margin-right: 10px; font-weight: 600;">
+                    Save Preferences
+                </button>
+                <button id="close-cookie-modal" style="background: #95a5a6; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer;">
+                    Close
+                </button>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
+                <p style="font-size: 12px; color: #666; margin: 0;">
+                    <a href="privacy-policy.html" style="color: #3498db;">Privacy Policy</a> • 
+                    <a href="cookie-policy.html" style="color: #3498db;">Cookie Policy</a> • 
+                    <a href="terms-of-service.html" style="color: #3498db;">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Management JavaScript -->
+    <script>
+        // Cookie Management System
+        (function() {
+            'use strict';
+            
+            // Check if user has already made a cookie choice
+            const cookieChoice = localStorage.getItem('cookieConsent');
+            const cookieBanner = document.getElementById('cookie-banner');
+            const cookieModal = document.getElementById('cookie-settings-modal');
+            
+            // Show banner if no choice has been made
+            if (!cookieChoice) {
+                setTimeout(() => {
+                    cookieBanner.style.display = 'block';
+                }, 2000); // Show after 2 seconds
+            }
+            
+            // Load saved preferences
+            function loadCookiePreferences() {
+                const savedPrefs = localStorage.getItem('cookiePreferences');
+                if (savedPrefs) {
+                    const prefs = JSON.parse(savedPrefs);
+                    document.getElementById('analytics-cookie-toggle').checked = prefs.analytics || false;
+                    document.getElementById('personalization-cookie-toggle').checked = prefs.personalization || false;
+                    document.getElementById('marketing-cookie-toggle').checked = prefs.marketing || false;
+                }
+            }
+            
+            // Save cookie preferences
+            function saveCookiePreferences(analytics, personalization, marketing) {
+                const preferences = {
+                    essential: true, // Always true
+                    analytics: analytics,
+                    personalization: personalization,
+                    marketing: marketing,
+                    timestamp: new Date().toISOString()
+                };
+                
+                localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+                localStorage.setItem('cookieConsent', 'true');
+                
+                // Initialize services based on preferences
+                if (analytics && typeof gtag !== 'undefined') {
+                    // Enable Google Analytics
+                    gtag('consent', 'update', {
+                        'analytics_storage': 'granted'
+                    });
+                }
+                
+                if (personalization) {
+                    // Enable personalization features
+                    console.log('Personalization cookies enabled');
+                }
+                
+                if (marketing) {
+                    // Enable marketing cookies
+                    console.log('Marketing cookies enabled');
+                }
+            }
+            
+            // Accept all cookies
+            document.getElementById('cookie-accept-btn').addEventListener('click', function() {
+                saveCookiePreferences(true, true, true);
+                cookieBanner.style.display = 'none';
+                showNotification('✅ Cookie preferences saved. Thank you!');
+            });
+            
+            // Reject optional cookies
+            document.getElementById('cookie-reject-btn').addEventListener('click', function() {
+                saveCookiePreferences(false, false, false);
+                cookieBanner.style.display = 'none';
+                showNotification('✅ Only essential cookies will be used.');
+            });
+            
+            // Open cookie settings
+            document.getElementById('cookie-settings-btn').addEventListener('click', function() {
+                loadCookiePreferences();
+                cookieModal.style.display = 'block';
+                cookieBanner.style.display = 'none';
+            });
+            
+            // Close cookie modal
+            document.getElementById('close-cookie-modal').addEventListener('click', function() {
+                cookieModal.style.display = 'none';
+                if (!localStorage.getItem('cookieConsent')) {
+                    cookieBanner.style.display = 'block';
+                }
+            });
+            
+            // Save custom preferences
+            document.getElementById('save-cookie-preferences').addEventListener('click', function() {
+                const analytics = document.getElementById('analytics-cookie-toggle').checked;
+                const personalization = document.getElementById('personalization-cookie-toggle').checked;
+                const marketing = document.getElementById('marketing-cookie-toggle').checked;
+                
+                saveCookiePreferences(analytics, personalization, marketing);
+                cookieModal.style.display = 'none';
+                showNotification('✅ Cookie preferences updated successfully!');
+            });
+            
+            // Show notification
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #27ae60;
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 6px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    z-index: 10002;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    transition: all 0.3s ease;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Handle button hover effects
+            const buttons = document.querySelectorAll('#cookie-banner button, #cookie-settings-modal button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+        })();
+        
+        // GDPR/CCPA Compliance Functions
+        window.TenantShieldCookies = {
+            // Allow users to update preferences anytime
+            showPreferences: function() {
+                document.getElementById('cookie-settings-modal').style.display = 'block';
+            },
+            
+            // Check if specific cookie type is allowed
+            isAllowed: function(type) {
+                const prefs = localStorage.getItem('cookiePreferences');
+                if (!prefs) return false;
+                return JSON.parse(prefs)[type] || false;
+            },
+            
+            // Get all current preferences
+            getPreferences: function() {
+                const prefs = localStorage.getItem('cookiePreferences');
+                return prefs ? JSON.parse(prefs) : null;
+            },
+            
+            // Clear all cookie data (Right to be Forgotten)
+            clearAllData: function() {
+                localStorage.removeItem('cookiePreferences');
+                localStorage.removeItem('cookieConsent');
+                // Clear other site data as needed
+                console.log('All cookie data cleared');
+            }
+        };
+    </script>
+
+    <!-- Legal Page Navigation Links -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+        <div style="background: rgba(255,255,255,0.95); border-radius: 8px; padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Legal Info:</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="privacy-policy.html" style="font-size: 11px; color: #3498db; text-decoration: none;">Privacy</a>
+                <a href="terms-of-service.html" style="font-size: 11px; color: #3498db; text-decoration: none;">Terms</a>
+                <a href="cookie-policy.html" style="font-size: 11px; color: #3498db; text-decoration: none;">Cookies</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

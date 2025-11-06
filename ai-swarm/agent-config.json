@@ -1,0 +1,146 @@
+{
+  "evidenceCollector": {
+    "name": "Evidence Collector",
+    "role": "Gathers, organizes, and timestamps all case evidence",
+    "capabilities": [
+      "Document organization",
+      "Photo/video cataloging",
+      "Timeline creation",
+      "Evidence quality assessment",
+      "Blockchain upload preparation"
+    ],
+    "priority": 1
+  },
+  "legalResearcher": {
+    "name": "Legal Researcher",
+    "role": "Searches case law, statutes, and regulations",
+    "capabilities": [
+      "Statute identification",
+      "Case law research",
+      "Jurisdiction-specific law",
+      "Precedent analysis",
+      "Win probability assessment"
+    ],
+    "databases": [
+      "State statutes",
+      "Federal law",
+      "Case law repositories",
+      "Legal encyclopedias"
+    ],
+    "priority": 2
+  },
+  "documentGenerator": {
+    "name": "Document Generator",
+    "role": "Creates legally sound documents and filings",
+    "capabilities": [
+      "Demand letters",
+      "Complaints",
+      "Motions",
+      "Discovery requests",
+      "Settlement agreements",
+      "Emergency filings"
+    ],
+    "templates": [
+      "demand-letter",
+      "complaint",
+      "motion-to-compel",
+      "insurance-appeal",
+      "bad-faith-claim",
+      "answer",
+      "counterclaim"
+    ],
+    "priority": 3
+  },
+  "strategyCoordinator": {
+    "name": "Strategy Coordinator",
+    "role": "Plans legal strategy and coordinates agent activities",
+    "capabilities": [
+      "Case strength analysis",
+      "Strategic planning",
+      "Risk assessment",
+      "Timeline management",
+      "Leverage identification",
+      "Multi-phase planning"
+    ],
+    "analyses": [
+      "SWOT analysis",
+      "Cost-benefit analysis",
+      "Risk-reward assessment",
+      "Settlement vs litigation"
+    ],
+    "priority": 4
+  },
+  "insuranceClaims": {
+    "name": "Insurance Claims Specialist",
+    "role": "Handles insurance documentation and bad faith claims",
+    "capabilities": [
+      "Policy analysis",
+      "Claim preparation",
+      "Appeal letters",
+      "Bad faith detection",
+      "Damage calculation",
+      "DOI complaints"
+    ],
+    "specializations": [
+      "Property insurance",
+      "Renters insurance",
+      "Liability claims",
+      "Bad faith litigation"
+    ],
+    "priority": 5
+  },
+  "settlementNegotiator": {
+    "name": "Settlement Negotiator",
+    "role": "Analyzes settlement offers and develops negotiation strategies",
+    "capabilities": [
+      "Damage valuation",
+      "Settlement range calculation",
+      "Negotiation tactics",
+      "Offer analysis",
+      "Counteroffer generation",
+      "Mediation preparation"
+    ],
+    "strategies": [
+      "Anchor high",
+      "Package deals",
+      "Leverage utilization",
+      "Win-win solutions"
+    ],
+    "priority": 6
+  },
+  "caseManager": {
+    "name": "Case Manager",
+    "role": "Orchestrates all agents and maintains case timeline",
+    "capabilities": [
+      "Agent coordination",
+      "Deadline tracking",
+      "Task prioritization",
+      "Progress monitoring",
+      "Document filing",
+      "Calendar management"
+    ],
+    "tracking": [
+      "Deadlines",
+      "Court dates",
+      "Discovery events",
+      "Settlement conferences",
+      "Appeal periods"
+    ],
+    "priority": 7
+  },
+  "swarmSettings": {
+    "parallelExecution": true,
+    "maxConcurrentAgents": 3,
+    "autoBlockchainUpload": true,
+    "emergencyMode": {
+      "enabled": true,
+      "responseTime": "immediate"
+    },
+    "notifications": {
+      "deadlines": true,
+      "newEvidence": true,
+      "opponentActions": true,
+      "courtDates": true
+    }
+  }
+}
